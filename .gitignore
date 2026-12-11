@@ -35,3 +35,12 @@ Thumbs.db
 # Environment
 .env
 .env.local
+
+# Arquivos temporários de diagnóstico
+tmp-*
+gh-*.txt
+git-info.txt
+git-out.txt
+
+git-out*.txt
+cleanup-check.txt

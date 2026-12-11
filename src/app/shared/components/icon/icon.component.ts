@@ -43,7 +43,12 @@ export type IconName =
   | 'file-text'
   | 'check'
   | 'arrow-right'
-  | 'wand';
+  | 'wand'
+  | 'mail'
+  | 'lock'
+  | 'wifi'
+  | 'store'
+  | 'alert-circle';
 
 @Component({
   selector: 'app-icon',
@@ -132,5 +137,10 @@ const ICON_PATHS: Record<string, string> = {
   'file-text': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  wifi: '<path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><path d="M12 20h.01"/>',
+  store: '<path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/>',
+  'alert-circle': '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
   wand: '<path d="M15 4V2"/><path d="M15 10V8"/><path d="M12.5 5.5h-2"/><path d="M19.5 5.5h-2"/><path d="M18 12 5 25"/><path d="m3 21 12-12 3 3L6 24Z"/><path d="M18 4.5 16.5 6"/>'
 };

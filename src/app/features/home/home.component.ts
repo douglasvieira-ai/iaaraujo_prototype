@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../../core/services/auth.service';
 import { CommonModule } from '@angular/common';
 import { AGENT_PRESETS } from '../../core/data/agents.data';
 import { AgentPreset } from '../../core/models/agent.model';
@@ -15,7 +16,12 @@ import { slidePanel, chatEnter, fadeInUp, listStagger } from '../../shared/anima
   animations: [slidePanel, chatEnter, fadeInUp, listStagger]
 })
 export class HomeComponent {
-  presets = AGENT_PRESETS;
+  private auth = inject(AuthService);
+
+  /** Presets liberados para o usuário logado. */
+  presets = AGENT_PRESETS.filter(
+    p => !this.auth.user()?.hiddenPresetIds.includes(p.id)
+  );
 
   /** Agente atualmente aberto no chat (null = nenhum). */
   selectedAgent: AgentPreset | null = null;
@@ -23,12 +29,8 @@ export class HomeComponent {
   /** Controla a visibilidade do painel de presets. */
   presetsVisible = true;
 
-  // Mock user data
-  user = {
-    name: 'Nome Sobrenome',
-    email: 'nome.sobrenome@araujo.com.br',
-    initials: 'NS'
-  };
+  /** Usuário logado (nome, e-mail e iniciais exibidos no cabeçalho). */
+  user = this.auth.user() ?? { name: '', email: '', initials: '' };
 
   selectPreset(preset: AgentPreset): void {
     // Abre o preset no chat ao lado, sem fechar o painel de presets.

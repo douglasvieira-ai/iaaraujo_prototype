@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import { SidebarComponent } from './shared/components/sidebar/sidebar.component';
 import { LayoutService } from './core/services/layout.service';
 
@@ -9,7 +11,9 @@ import { LayoutService } from './core/services/layout.service';
   imports: [RouterOutlet, SidebarComponent],
   template: `
     <div class="app-layout" [class.sidebar-collapsed]="layout.sidebarCollapsed()">
-      <app-sidebar />
+      @if (!isLoginPage()) {
+        <app-sidebar />
+      }
       <main class="main-content">
         <router-outlet />
       </main>
@@ -39,4 +43,15 @@ import { LayoutService } from './core/services/layout.service';
 })
 export class AppComponent {
   layout = inject(LayoutService);
+  private router = inject(Router);
+
+  /** Na tela de login a sidebar fica oculta. */
+  private url = toSignal(
+    this.router.events.pipe(
+      filter(e => e instanceof NavigationEnd),
+      map(e => (e as NavigationEnd).urlAfterRedirects)
+    ),
+    { initialValue: this.router.url }
+  );
+  isLoginPage = () => this.url().split('?')[0] === '/login';
 }
