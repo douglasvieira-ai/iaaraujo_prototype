@@ -1,70 +1,74 @@
-<div class="home-layout" [class.presets-hidden]="!presetsVisible">
-  <!-- Left Panel: Presets -->
-  @if (presetsVisible) {
-    <section class="presets-panel" @slidePanel>
-      <!-- User Info -->
-      <header class="user-header">
-        <div class="user-avatar">{{ user.initials }}</div>
-        <div class="user-info">
-          <span class="user-name">Olá, {{ user.name }}.</span>
-          <span class="user-email">{{ user.email }}</span>
-        </div>
-        <button class="panel-toggle" title="Esconder presets" (click)="togglePresets()">
-          <app-icon name="panel-left-close" [size]="18" />
+<div class="home-layout">
+  <section class="chat-panel">
+    <!-- Barra superior -->
+    <header class="home-topbar">
+      <div class="agent-select">
+        <button type="button" class="agent-select__btn" aria-haspopup="listbox"
+                [attr.aria-expanded]="menuOpen" (click)="toggleMenu($event)">
+          <span class="agent-select__icon" [style.background-color]="iconBg(selectedAgent)">
+            <app-icon [name]="selectedAgent.icon" [size]="14" />
+          </span>
+          {{ selectedAgent.name }}
+          <app-icon name="chevron-down" [size]="16" />
         </button>
-      </header>
 
-      <!-- Presets Title -->
-      <h2 class="presets-title">Selecione um agente preparado para você:</h2>
+        @if (menuOpen) {
+          <ul class="agent-select__menu" role="listbox" (click)="$event.stopPropagation()">
+            @for (agent of agents; track agent.id) {
+              <li role="option" [attr.aria-selected]="agent.id === selectedAgent.id"
+                  [class.active]="agent.id === selectedAgent.id" (click)="chooseAgent(agent)">
+                <span class="agent-select__icon" [style.background-color]="iconBg(agent)">
+                  <app-icon [name]="agent.icon" [size]="14" />
+                </span>
+                {{ agent.name }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
 
-      <!-- Preset Cards -->
-      <div class="presets-list" @listStagger>
-        @for (preset of presets; track preset.id) {
-          <div
-            class="preset-card stagger-item"
-            [class.active]="isActive(preset)"
-            (click)="selectPreset(preset)"
-          >
-            <div class="preset-icon" [style.background-color]="preset.color + '1F'" [style.color]="preset.color">
-              <app-icon [name]="preset.icon" [size]="24" />
-            </div>
-            <div class="preset-content">
-              <h3 class="preset-name">{{ preset.name }}</h3>
-              <p class="preset-description">{{ preset.description }}</p>
-            </div>
-            <button class="preset-btn" (click)="selectPreset(preset); $event.stopPropagation()">
-              Usar
-            </button>
+      <button type="button" class="new-chat-btn" (click)="newConversation()">+ Nova Conversa</button>
+    </header>
+
+    @if (chatAgent) {
+      <!-- Conversa ativa -->
+      @for (k of [chatKey]; track k) {
+        <app-chat
+          [agent]="chatAgent"
+          [initialMessage]="chatFirstMessage"
+          [embedded]="true"
+          @chatEnter
+        />
+      }
+    } @else {
+      <!-- Boas-vindas -->
+      <div class="welcome" @fadeInUp>
+        <h1 class="welcome__title">
+          Olá{{ firstName ? ', ' + firstName : '' }}!<br />
+          Como posso ajudar hoje?
+        </h1>
+        <p class="welcome__subtitle">Digite sua dúvida ou escolha um atalho</p>
+
+        @if (shortcuts.length) {
+          <div class="welcome__shortcuts">
+            @for (s of shortcuts; track s.presetId) {
+              <button type="button" class="shortcut" (click)="useShortcut(s)">
+                {{ s.area }} • {{ s.label }}
+              </button>
+            }
           </div>
         }
       </div>
-    </section>
-  }
 
-  <!-- Right Panel: Chat -->
-  <section class="chat-panel">
-    @if (selectedAgent) {
-      <app-chat
-        [agent]="selectedAgent"
-        [embedded]="true"
-        [showExpandButton]="!presetsVisible"
-        (expandPanel)="togglePresets()"
-        @chatEnter
-      />
-    } @else {
-      <!-- Botão para reabrir presets quando escondidos e sem chat aberto -->
-      @if (!presetsVisible) {
-        <button class="presets-reopen" title="Mostrar presets" (click)="togglePresets()">
-          <app-icon name="panel-left" [size]="18" />
+      <div class="composer">
+        <button type="button" class="composer__icon" title="Anexar">
+          <app-icon name="plus" [size]="22" />
         </button>
-      }
-      <div class="chat-placeholder" @fadeInUp>
-        <app-icon name="message-circle" [size]="64" [strokeWidth]="1.5" class="placeholder-icon" />
-        <h3 class="placeholder-title">Selecione um agente para começar</h3>
-        <p class="placeholder-text">
-          Escolha um dos presets à esquerda ou crie seu próprio agente personalizado
-          combinando múltiplos especialistas.
-        </p>
+        <input class="composer__input" type="text" placeholder="Envie aqui a sua mensagem..."
+               aria-label="Mensagem" [(ngModel)]="message" (keydown)="handleKeyDown($event)" />
+        <button type="button" class="composer__icon" title="Mensagem de voz">
+          <app-icon name="mic" [size]="20" />
+        </button>
       </div>
     }
   </section>

@@ -1,13 +1,14 @@
 <div class="login-layout">
   <!-- Painel de marca -->
   <section class="brand-panel">
-    <div class="brand-top">
-      <img src="assets/logo-araujo.svg" alt="" class="brand-mark" />
-      <span class="brand-name">IA Araujo</span>
-    </div>
-
     <div class="brand-body">
-      <h1>IA Araujo</h1>
+      <h1 class="brand-title" aria-label="IA Araujo">
+        <svg class="brand-title__icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 C26 16 32 22 45 24 C32 26 26 32 24 45 C22 32 16 26 3 24 C16 22 22 16 24 3 Z" />
+        </svg>
+        <span class="brand-title__ia">IA</span>
+        <span class="brand-title__name">ARAUJO</span>
+      </h1>
       <p>Converse com agentes especialistas de cada área da Araujo em um só lugar.</p>
     </div>
 
@@ -22,48 +23,28 @@
     <form class="login-card" @fadeInUp (ngSubmit)="submit()" novalidate>
       <h2>Entrar</h2>
 
-      <!-- Vertentes -->
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" class="tab" [class.active]="vertente === 'admin'"
-                [attr.aria-selected]="vertente === 'admin'" (click)="setVertente('admin')">
-          <app-icon name="building" [size]="16" /> Setor Administrativo
-        </button>
-        <button type="button" role="tab" class="tab" [class.active]="vertente === 'loja'"
-                [attr.aria-selected]="vertente === 'loja'" (click)="setVertente('loja')">
-          <app-icon name="store" [size]="16" /> Colaboradores de Loja
-        </button>
-      </div>
-
       @if (vertente === 'admin') {
         @if (detecting) {
           <p class="status" role="status">Verificando sua rede...</p>
-        } @else if (isCorp) {
-          <!-- Cenário A: SSO simplificado -->
-          <div class="sso-badge" role="status">
-            <app-icon name="wifi" [size]="16" />
-            <span>Login via SSO na rede <strong>{{ corpLabel }}</strong></span>
-          </div>
-
-          <label class="field-label" for="matricula">Número de Matrícula</label>
-          <div class="field" [class.field--error]="show(matriculaError)">
-            <app-icon name="user" [size]="18" class="field-icon" />
-            <input id="matricula" name="matricula" type="text" inputmode="numeric" autocomplete="username"
-                   placeholder="Digite sua matrícula" maxlength="12"
-                   [ngModel]="matricula" (ngModelChange)="onMatricula($event)" />
-          </div>
-          <span class="field-error" role="alert">{{ show(matriculaError) }}</span>
         } @else {
-          <!-- Cenário B: autenticação completa -->
-          <p class="subtitle">Você está fora da rede corporativa. Entre com seu e-mail e senha.</p>
-
-          <label class="field-label" for="email">E-mail Corporativo</label>
-          <div class="field" [class.field--error]="show(emailError)">
-            <app-icon name="mail" [size]="18" class="field-icon" />
-            <input id="email" name="email" type="email" autocomplete="username"
-                   placeholder="nome.sobrenome@araujo.com.br"
-                   [(ngModel)]="email" (ngModelChange)="serverError = ''" />
+          @if (isCorp) {
+            <!-- Cenário A: rede corporativa -->
+            <div class="sso-badge" role="status">
+              <app-icon name="wifi" [size]="16" />
+              <span>Login via SSO na rede <strong>{{ corpLabel }}</strong></span>
+            </div>
+          } @else {
+            <!-- Cenário B: fora da rede corporativa -->
+            <p class="subtitle">Você está fora da rede corporativa. Entre com sua matrícula e senha.</p>
+          }
+          <label class="field-label" for="extMatricula">Matrícula</label>
+          <div class="field" [class.field--error]="show(extMatriculaError)">
+            <app-icon name="user" [size]="18" class="field-icon" />
+            <input id="extMatricula" name="extMatricula" type="text" inputmode="numeric" autocomplete="username"
+                   placeholder="Digite sua matrícula" maxlength="12"
+                   [ngModel]="extMatricula" (ngModelChange)="onExtMatricula($event)" />
           </div>
-          <span class="field-error" role="alert">{{ show(emailError) }}</span>
+          <span class="field-error" role="alert">{{ show(extMatriculaError) }}</span>
 
           <label class="field-label" for="password">Senha</label>
           <div class="field" [class.field--error]="show(passwordError)">
@@ -114,7 +95,7 @@
         @if (submitting) {
           Entrando...
         } @else {
-          {{ vertente === 'admin' && isCorp ? 'Entrar com SSO' : 'Entrar' }}
+          Entrar
           <app-icon name="arrow-right" [size]="18" />
         }
       </button>

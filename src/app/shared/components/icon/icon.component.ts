@@ -48,7 +48,8 @@ export type IconName =
   | 'lock'
   | 'wifi'
   | 'store'
-  | 'alert-circle';
+  | 'alert-circle'
+  | 'mic';
 
 @Component({
   selector: 'app-icon',
@@ -142,5 +143,6 @@ const ICON_PATHS: Record<string, string> = {
   wifi: '<path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><path d="M12 20h.01"/>',
   store: '<path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/>',
   'alert-circle': '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
   wand: '<path d="M15 4V2"/><path d="M15 10V8"/><path d="M12.5 5.5h-2"/><path d="M19.5 5.5h-2"/><path d="M18 12 5 25"/><path d="m3 21 12-12 3 3L6 24Z"/><path d="M18 4.5 16.5 6"/>'
 };

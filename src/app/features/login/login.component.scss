@@ -29,30 +29,44 @@
     radial-gradient(circle at 10% 95%, rgba(62, 143, 214, 0.22), transparent 50%),
     var(--sidebar-bg);
 
-  .brand-top {
+  .brand-title {
     display: flex;
     align-items: center;
     gap: 12px;
-  }
-
-  .brand-mark {
-    width: 40px;
-    height: auto;
-  }
-
-  .brand-name {
+    margin-bottom: 16px;
     font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    font-size: 20px;
+    font-size: 44px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #F1F3F7;
+
+    &__icon {
+      width: 0.95em;
+      height: 0.95em;
+      flex-shrink: 0;
+      fill: none;
+      stroke: #2F9BE8;
+      stroke-width: 4.5;
+      stroke-linejoin: round;
+    }
+
+    &__ia {
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    &__name {
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
   }
 
-  .brand-body {
-    max-width: 440px;
 
-    h1 {
-      font-size: 40px;
-      margin-bottom: 16px;
-    }
+  // Sem o topo, as margens automáticas mantêm o texto centralizado como antes.
+  .brand-body {
+    margin-top: auto;
+    max-width: 440px;
 
     p {
       font-size: 16px;
@@ -61,6 +75,7 @@
   }
 
   .brand-chips {
+    margin-top: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -98,6 +113,7 @@
   max-width: 380px;
 
   h2 {
+    margin-bottom: 20px;
     font-size: 28px;
     color: var(--color-text-primary);
   }
@@ -170,52 +186,19 @@
   font-size: 15px;
   font-weight: 600;
   color: #fff;
-  background-color: var(--color-primary);
+  background-color: #007AFF;
   border: none;
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color var(--transition-fast);
 
   &:hover:not(:disabled) {
-    background-color: var(--color-primary-hover);
+    background-color: #0062CC;
   }
 
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
-  }
-}
-
-.tabs {
-  display: flex;
-  gap: 4px;
-  margin: 20px 0 20px;
-  padding: 4px;
-  background-color: var(--color-bg-input);
-  border-radius: var(--radius-md);
-}
-
-.tab {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 8px;
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  background: none;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-
-  &.active {
-    color: var(--color-text-primary);
-    background-color: var(--color-bg-card);
-    box-shadow: var(--shadow-sm);
   }
 }
 

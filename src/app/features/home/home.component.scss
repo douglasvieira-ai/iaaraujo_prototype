@@ -10,249 +10,230 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  gap: var(--panel-gap);
   padding: var(--panel-gap);
   background-color: var(--color-app-bg);
 }
 
-// Left Panel - Presets (card flutuante)
-.presets-panel {
-  flex: 0 0 clamp(420px, 40%, 620px);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-bg-card);
-  border-radius: var(--panel-radius);
-  overflow-y: auto;
-  
-  .user-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 24px 30px;
-
-    .panel-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      min-width: 34px;
-      padding: 0;
-      background: none;
-      border: none;
-      border-radius: var(--radius-md);
-      color: var(--color-text-muted);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-
-      &:hover {
-        background-color: var(--color-bg-hover);
-        color: var(--color-text-primary);
-      }
-    }
-    
-    .user-avatar {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, var(--color-primary), #00A070);
-      border-radius: 50%;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      color: white;
-    }
-    
-    .user-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-      flex: 1;
-    }
-    
-    .user-name {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: 16px;
-      color: var(--color-text-primary);
-    }
-    
-    .user-email {
-      font-size: 12px;
-      color: var(--color-text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
-  
-  .presets-title {
-    padding: 0 30px 20px;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 18px;
-    color: var(--color-text-primary);
-  }
-  
-  .presets-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 0 30px 30px;
-  }
-}
-
-// Preset Card
-.preset-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px;
-  background-color: var(--color-bg-dark);
-  border: 1px solid transparent;
-  border-radius: var(--radius-lg);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  
-  &:hover {
-    border-color: var(--color-border-light);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-  }
-
-  &.active {
-    border-color: var(--color-primary);
-    background-color: var(--color-bg-card);
-  }
-  
-  .preset-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-md);
-    transition: transform var(--transition-normal);
-  }
-
-  &:hover .preset-icon {
-    transform: scale(1.08) rotate(-3deg);
-  }
-  
-  .preset-content {
-    flex: 1;
-    min-width: 0;
-  }
-  
-  .preset-name {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 16px;
-    color: var(--color-text-primary);
-    margin-bottom: 4px;
-  }
-  
-  .preset-description {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-    line-height: 1.4;
-  }
-  
-  .preset-btn {
-    padding: 10px 20px;
-    background-color: var(--color-primary);
-    border: none;
-    border-radius: var(--radius-md);
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    font-size: 14px;
-    color: var(--color-bg-dark);
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    white-space: nowrap;
-    
-    &:hover {
-      background-color: var(--color-primary-hover);
-    }
-  }
-}
-
-// Right Panel - Chat (card flutuante)
+// Painel único (card flutuante) que ocupa toda a Home
 .chat-panel {
   position: relative;
   flex: 1;
   display: flex;
-  background-color: var(--color-bg-card);
-  border-radius: var(--panel-radius);
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
+  background-color: #F7F8FB;
+  border-radius: var(--panel-radius);
 
-  // O chat embutido preenche todo o painel
   app-chat {
     display: flex;
     flex: 1;
+    min-height: 0;
     min-width: 0;
   }
+}
 
-  // Botão flutuante para reabrir os presets
-  .presets-reopen {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 10;
-    display: flex;
+// ============================================
+// BARRA SUPERIOR
+// ============================================
+.home-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+}
+
+.agent-select {
+  position: relative;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+
+    &:hover {
+      border-color: var(--color-text-muted);
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 22px;
+    height: 22px;
+    color: #fff;
+    border-radius: 5px;
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    min-width: 260px;
+    padding: 6px;
+    list-style: none;
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-lg);
 
-    &:hover {
-      background-color: var(--color-bg-hover);
+    li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
       color: var(--color-text-primary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--color-bg-hover);
+      }
+
+      &.active {
+        font-weight: 600;
+        background-color: var(--color-bg-dark);
+      }
     }
   }
-  
-  .chat-placeholder {
+}
+
+.new-chat-btn {
+  padding: 8px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1E4A8C;
+  background-color: var(--color-bg-card);
+  border: 1px solid #1E4A8C;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+
+  &:hover {
+    background-color: rgba(30, 74, 140, 0.06);
+  }
+}
+
+// ============================================
+// BOAS-VINDAS
+// ============================================
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+
+  &__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-text-primary);
+  }
+
+  &__subtitle {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--color-text-secondary);
+  }
+
+  &__shortcuts {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 56px;
+  }
+}
+
+.shortcut {
+  padding: 8px 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
+
+// ============================================
+// CAMPO DE MENSAGEM
+// ============================================
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(520px, calc(100% - 48px));
+  margin: 0 auto 40px;
+  padding: 6px 12px;
+  background-color: var(--color-bg-card);
+  border: 1.5px solid #C9DCEB;
+  border-radius: 999px;
+  box-shadow: -3px 0 8px rgba(62, 200, 214, 0.35), var(--shadow-sm);
+  transition: border-color var(--transition-fast);
+
+  &:focus-within {
+    border-color: var(--color-accent);
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--color-text-primary);
+    background: none;
+    border: none;
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 40px;
-    max-width: 400px;
-    margin: auto;
-    
-    .placeholder-icon {
-      color: var(--color-text-muted);
-      margin-bottom: 24px;
-      opacity: 0.6;
-    }
-    
-    .placeholder-title {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: 20px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: var(--color-text-secondary);
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover {
       color: var(--color-text-primary);
-      margin-bottom: 12px;
-    }
-    
-    .placeholder-text {
-      font-size: 14px;
-      color: var(--color-text-secondary);
-      line-height: 1.6;
+      background-color: var(--color-bg-hover);
     }
   }
 }
@@ -260,59 +241,20 @@
 // ============================================
 // RESPONSIVIDADE
 // ============================================
+@media (max-width: 640px) {
+  .home-topbar {
+    padding: 14px 16px;
+  }
 
-// Tablets e telas médias - painel de presets menor
-@media (max-width: 1100px) {
-  .presets-panel {
-    flex: 0 0 clamp(360px, 45%, 480px);
-    
-    .user-header,
-    .presets-title,
-    .presets-list {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
+  .welcome__title {
+    font-size: 24px;
   }
-  
-  .preset-card {
-    padding: 16px;
-    gap: 12px;
-    
-    .preset-icon {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
-      font-size: 20px;
-    }
-    
-    .preset-name {
-      font-size: 15px;
-    }
-    
-    .preset-description {
-      font-size: 12px;
-    }
-    
-    .preset-btn {
-      padding: 8px 16px;
-      font-size: 13px;
-    }
-  }
-}
 
-// Telas pequenas - empilhar (só presets, esconde painel de preview)
-@media (max-width: 820px) {
-  .home-layout {
-    flex-direction: column;
+  .welcome__shortcuts {
+    margin-top: 32px;
   }
-  
-  .presets-panel {
-    flex: 1 1 auto;
-    width: 100%;
-    border-right: none;
-  }
-  
-  .chat-panel {
-    display: none;
+
+  .composer {
+    margin-bottom: 20px;
   }
 }

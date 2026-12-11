@@ -3,10 +3,25 @@
 const crypto = require('node:crypto');
 
 /**
- * Usuários do ambiente de HOMOLOGAÇÃO para login externo (e-mail + senha).
- * Remover/substituir pela integração real antes de ir para produção.
+ * Usuários do ambiente de HOMOLOGAÇÃO (matrícula + senha), válidos dentro e
+ * fora da rede corporativa. Remover/substituir pela integração real antes de ir para produção.
  */
 const HOMOLOG_USERS = [
+  {
+    email: 'douglas.augusto@araujo.com.br',
+    password: '1234',
+    profile: {
+      matricula: '01085344',
+      name: 'Douglas Augusto',
+      initials: 'DA',
+      hiddenPresetIds: ['preset-financeiro', 'preset-marketing']
+    }
+  },
+  {
+    email: 'augusto.vivas@araujo.com.br',
+    password: '1234',
+    profile: { matricula: '00712663', name: 'Augusto Vivas', initials: 'AV', hiddenPresetIds: [] }
+  },
   {
     email: 'douglas.vieira@araujo.com.br',
     password: '1234',
@@ -26,9 +41,9 @@ function safeEqual(a, b) {
 }
 
 /** Retorna o perfil do usuário ou null se as credenciais forem inválidas. */
-function authenticateExternal(email, password) {
-  const normalized = String(email || '').trim().toLowerCase();
-  const user = HOMOLOG_USERS.find(u => u.email === normalized);
+function authenticateExternal(matricula, password) {
+  const normalized = String(matricula || '').trim();
+  const user = normalized ? HOMOLOG_USERS.find(u => u.profile.matricula === normalized) : undefined;
   // Compara a senha mesmo sem usuário, para manter o tempo de resposta similar.
   const passwordOk = safeEqual(password || '', user ? user.password : '');
   if (!user || !passwordOk) return null;

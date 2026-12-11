@@ -48,9 +48,9 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && path === '/api/auth/external') {
-      const { email, password } = await readJson(req);
-      const user = authenticateExternal(email, password);
-      if (!user) return send(res, 401, { message: 'Credenciais inválidas. Verifique e-mail e senha.' });
+      const { matricula, password } = await readJson(req);
+      const user = authenticateExternal(matricula, password);
+      if (!user) return send(res, 401, { message: 'Credenciais inválidas. Verifique matrícula e senha.' });
       return send(res, 200, user);
     }
 

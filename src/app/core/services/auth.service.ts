@@ -7,32 +7,13 @@ export interface AuthUser {
   name: string;
   email: string;
   initials: string;
+  /** Setor exibido no rodapé da sidebar (opcional). */
+  setor?: string;
   /** IDs de presets que o usuário NÃO pode ver. */
   hiddenPresetIds: string[];
 }
 
 export type LoginResult = { ok: true } | { ok: false; message: string };
-
-/**
- * Usuários simulados (mock) do SSO da rede corporativa, por matrícula.
- * TODO: substituir por retorno do SSO (token/claims) e permissões vindas do backend.
- */
-const MOCK_SSO_USERS: Record<string, AuthUser> = {
-  '01085344': {
-    matricula: '01085344',
-    name: 'Douglas Augusto',
-    email: 'douglas.augusto@araujo.com.br',
-    initials: 'DA',
-    hiddenPresetIds: ['preset-financeiro', 'preset-marketing']
-  },
-  '00712663': {
-    matricula: '00712663',
-    name: 'Augusto Vivas',
-    email: 'augusto.vivas@araujo.com.br',
-    initials: 'AV',
-    hiddenPresetIds: []
-  }
-};
 
 const STORAGE_KEY = 'hub-auth-user';
 
@@ -51,18 +32,10 @@ export class AuthService {
     return this.user() !== null;
   }
 
-  /** Cenário A: SSO simplificado na rede corporativa (matrícula). */
-  loginSso(matricula: string): LoginResult {
-    const user = MOCK_SSO_USERS[matricula];
-    if (!user) return { ok: false, message: 'Matrícula não encontrada.' };
-    this.setUser(user);
-    return { ok: true };
-  }
-
-  /** Cenário B: e-mail corporativo + senha, validados no backend. */
-  loginExternal(email: string, password: string): Observable<LoginResult> {
+  /** Matrícula + senha (dentro ou fora da rede corporativa), validados no backend. */
+  login(matricula: string, password: string): Observable<LoginResult> {
     return this.http
-      .post<Omit<AuthUser, 'matricula'> & { matricula?: string }>('/api/auth/external', { email, password })
+      .post<Omit<AuthUser, 'matricula'> & { matricula?: string }>('/api/auth/external', { matricula, password })
       .pipe(
         map((u): LoginResult => {
           this.setUser({ ...u, matricula: u.matricula ?? '' });
@@ -73,7 +46,7 @@ export class AuthService {
             ok: false,
             message:
               err?.status === 401
-                ? 'Credenciais inválidas. Verifique e-mail e senha.'
+                ? 'Credenciais inválidas. Verifique matrícula e senha.'
                 : 'Não foi possível autenticar agora. Tente novamente.'
           })
         )

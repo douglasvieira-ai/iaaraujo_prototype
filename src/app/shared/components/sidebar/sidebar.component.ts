@@ -1,16 +1,42 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { MOCK_CONVERSATIONS, MOCK_FAVORITES } from '../../../core/data/agents.data';
-import { IconComponent, IconName } from '../icon/icon.component';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { IconComponent } from '../icon/icon.component';
 import { LayoutService } from '../../../core/services/layout.service';
+import { AuthService } from '../../../core/services/auth.service';
 
-interface NavItem {
-  icon: IconName;
+interface Tab {
   label: string;
   route: string;
-  action?: string;
 }
+
+interface SidebarItem {
+  id: string;
+  agentId: string;
+  /** Preset ao qual o item pertence (para respeitar as permissões do usuário). */
+  presetId?: string;
+  tag?: string;
+  tagColor?: string;
+}
+
+const TAG_COLORS = {
+  setor: '#5B9BE8',
+  especialista: '#2ED3A0',
+  rh: '#5B9BE8',
+  financeiro: '#F6C344'
+};
+
+const FAVORITES: (SidebarItem & { name: string })[] = [
+  { id: 'fav-rh', name: 'Agente RH', agentId: 'preset-rh', presetId: 'preset-rh', tag: 'Meu setor', tagColor: TAG_COLORS.setor },
+  { id: 'fav-job-offer', name: 'Construtor Job Offer', agentId: 'construtor-job-offer', tag: 'Especialista', tagColor: TAG_COLORS.especialista },
+  { id: 'fav-ti', name: 'TI - Service', agentId: 'ti-araujo-service', presetId: 'preset-ti' }
+];
+
+const RECENTS: (SidebarItem & { title: string; tag: string })[] = [
+  { id: 'rec-ferias', title: 'Férias 2026', agentId: 'preset-rh', presetId: 'preset-rh', tag: 'RH', tagColor: TAG_COLORS.rh },
+  { id: 'rec-cargo', title: 'Mudança de cargo', agentId: 'preset-rh', presetId: 'preset-rh', tag: 'RH', tagColor: TAG_COLORS.rh },
+  { id: 'rec-orcamento', title: 'Orçamento Q3', agentId: 'preset-financeiro', presetId: 'preset-financeiro', tag: 'Financeiro', tagColor: TAG_COLORS.financeiro }
+];
 
 @Component({
   selector: 'app-sidebar',
@@ -20,36 +46,28 @@ interface NavItem {
   styleUrl: './sidebar.component.scss'
 })
 export class SidebarComponent {
-  private router = inject(Router);
   layout = inject(LayoutService);
-  
-  conversations = MOCK_CONVERSATIONS;
-  favorites = MOCK_FAVORITES;
-  isOnline = true;
-  
-  // Navegação
-  navItems: NavItem[] = [
-    { icon: 'home', label: 'Home', route: '/home' },
-    { icon: 'palette', label: 'Criar Predefinição Custom', route: '/criar-agente' },
-    { icon: 'cpu', label: 'Criar Agente Especialista', route: '/criar-especialista' }
+  private auth = inject(AuthService);
+
+  /** Usuário logado (rodapé). */
+  user = this.auth.user;
+
+  tabs: Tab[] = [
+    { label: 'Home', route: '/home' },
+    { label: 'Meus Agentes', route: '/criar-agente' }
   ];
-  
-  formatTime(date: Date): string {
-    const now = new Date();
-    const diff = now.getTime() - date.getTime();
-    const hours = Math.floor(diff / (1000 * 60 * 60));
-    const days = Math.floor(hours / 24);
-    
-    if (hours < 1) return 'agora';
-    if (hours < 24) return `${hours}h`;
-    if (days < 7) return `${days}d`;
-    return `${Math.floor(days / 7)}sem`;
+
+  private hidden = computed(() => this.auth.user()?.hiddenPresetIds ?? []);
+
+  /** Itens que o usuário pode ver (esconde os de presets bloqueados). */
+  private allowed = <T extends SidebarItem>(items: T[]) =>
+    items.filter(i => !i.presetId || !this.hidden().includes(i.presetId));
+
+  get favorites() {
+    return this.allowed(FAVORITES);
   }
-  
-  onNavClick(item: NavItem): void {
-    if (item.action === 'new') {
-      // Lógica para nova conversa
-      this.router.navigate(['/home']);
-    }
+
+  get recents() {
+    return this.allowed(RECENTS);
   }
 }

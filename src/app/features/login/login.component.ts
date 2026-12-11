@@ -28,8 +28,7 @@ export class LoginComponent implements OnInit {
   networkInfo: NetworkInfo | null = null;
 
   // Campos
-  matricula = '';
-  email = '';
+  extMatricula = '';
   password = '';
   filial = '';
   lojaMatricula = '';
@@ -73,16 +72,13 @@ export class LoginComponent implements OnInit {
     return value.replace(/\D/g, '').slice(0, max);
   }
 
-  onMatricula(v: string): void { this.matricula = this.digits(v, 12); this.serverError = ''; }
   onFilial(v: string): void { this.filial = this.digits(v, 6); this.serverError = ''; }
+  onExtMatricula(v: string): void { this.extMatricula = this.digits(v, 12); this.serverError = ''; }
   onLojaMatricula(v: string): void { this.lojaMatricula = this.digits(v, 12); this.serverError = ''; }
 
   // Validação por campo
-  get matriculaError(): string {
-    return this.auth.isValidMatricula(this.matricula) ? '' : 'Informe uma matrícula válida (4 a 12 números).';
-  }
-  get emailError(): string {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim()) ? '' : 'Informe um e-mail corporativo válido.';
+  get extMatriculaError(): string {
+    return this.auth.isValidMatricula(this.extMatricula) ? '' : 'Informe uma matrícula válida (4 a 12 números).';
   }
   get passwordError(): string {
     return this.password ? '' : 'Informe a senha.';
@@ -112,15 +108,10 @@ export class LoginComponent implements OnInit {
       return;
     }
 
-    if (this.isCorp) {
-      if (this.matriculaError) return;
-      this.finish(this.auth.loginSso(this.matricula));
-      return;
-    }
-
-    if (this.emailError || this.passwordError) return;
+    // Dentro ou fora da rede corporativa: matrícula + senha.
+    if (this.extMatriculaError || this.passwordError) return;
     this.submitting = true;
-    this.auth.loginExternal(this.email.trim(), this.password).subscribe(result => {
+    this.auth.login(this.extMatricula, this.password).subscribe(result => {
       this.submitting = false;
       this.finish(result);
     });

@@ -24,6 +24,9 @@ export class ChatComponent implements OnInit, OnChanges, AfterViewChecked {
   /** Modo embutido: sem padding/moldura própria (já está dentro de um card). */
   @Input() @HostBinding('class.embedded') embedded = false;
 
+  /** Primeira mensagem do usuário, enviada assim que o chat abre (vinda da Home). */
+  @Input() initialMessage = '';
+
   /** Mostra um botão no header para reexibir o painel lateral (quando escondido). */
   @Input() showExpandButton = false;
 
@@ -56,6 +59,10 @@ export class ChatComponent implements OnInit, OnChanges, AfterViewChecked {
       // Modo rota: lê o id da URL
       this.agentId = this.route.snapshot.paramMap.get('agentId') || '';
       this.setAgent(this.resolveAgentById(this.agentId));
+    }
+    if (this.initialMessage.trim()) {
+      this.inputMessage = this.initialMessage;
+      this.sendMessage();
     }
   }
 
