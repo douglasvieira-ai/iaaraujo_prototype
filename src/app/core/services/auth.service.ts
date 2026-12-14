@@ -1,6 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, map, of } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { DEMO_PASSWORD, DEMO_USERS } from '../data/demo-users';
 
 export interface AuthUser {
   matricula: string;
@@ -34,6 +36,7 @@ export class AuthService {
 
   /** Matrícula + senha (dentro ou fora da rede corporativa), validados no backend. */
   login(matricula: string, password: string): Observable<LoginResult> {
+    if (environment.staticDemo) return of(this.loginDemo(matricula, password));
     return this.http
       .post<Omit<AuthUser, 'matricula'> & { matricula?: string }>('/api/auth/external', { matricula, password })
       .pipe(
@@ -59,6 +62,16 @@ export class AuthService {
    */
   loginLoja(_filial: string, _matricula: string, _pin: string): LoginResult {
     return { ok: false, message: 'O login de colaboradores de loja ainda não está disponível neste ambiente.' };
+  }
+
+  /** Versão do GitHub Pages: valida no navegador, sem API. */
+  private loginDemo(matricula: string, password: string): LoginResult {
+    const user = DEMO_USERS.find(u => u.matricula === matricula);
+    if (!user || password !== DEMO_PASSWORD) {
+      return { ok: false, message: 'Credenciais inválidas. Verifique matrícula e senha.' };
+    }
+    this.setUser(user);
+    return { ok: true };
   }
 
   logout(): void {

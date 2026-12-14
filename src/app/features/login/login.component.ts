@@ -6,6 +6,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { AuthService, LoginResult } from '../../core/services/auth.service';
 import { NetworkInfo, NetworkService } from '../../core/services/network.service';
 import { fadeInUp } from '../../shared/animations/animations';
+import { environment } from '../../../environments/environment';
 
 type Vertente = 'admin' | 'loja';
 
@@ -56,6 +57,7 @@ export class LoginComponent implements OnInit {
 
   /** Diagnóstico exibido sob o formulário: o que foi detectado na máquina. */
   get networkLabel(): string {
+    if (environment.staticDemo) return 'Versão de demonstração (GitHub Pages).';
     const n = this.networkInfo;
     if (!n || !n.ipv4) return 'Não foi possível detectar a rede (API local indisponível).';
     return `Rede detectada: IPv4 ${n.ipv4} · DNS ${n.dnsServer || 'não identificado'}`;
